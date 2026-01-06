@@ -1,0 +1,138 @@
+[2026-01-04 18:33:41] Użytkownik q zarejstrował się
+[2026-01-04 18:34:58] Użytkownik a zalogował się
+[2026-01-04 18:36:21] Użytkownik aaa zalogował się
+[2026-01-04 18:36:31] Utworzono grupę o nazwie: rts członkowie grupy: aaa,maciej,pawel
+[2026-01-04 18:37:01] Użytkownik a zalogował się
+[2026-01-04 18:37:07] Utworzono grupę o nazwie: turrthgffgh, członkowie grupy: a, b, aaa, maciej, pawel, q
+[2026-01-04 18:37:48] Użytkownik maciej zalogował się
+[2026-01-04 18:39:31] Użytkownik a zalogował się
+[2026-01-04 18:40:10] Użytkownik a zalogował się
+[2026-01-04 18:40:14] Użytkownik a wylogował się
+[2026-01-04 18:40:41] Użytkownik aaa zalogował się
+[2026-01-05 16:42:08] Użytkownik a zalogował się
+[2026-01-05 17:50:50] Użytkownik a zalogował się
+[2026-01-05 17:52:10] Utworzono grupę o nazwie: asssdada, członkowie grupy: a, b
+[2026-01-05 17:52:51] Użytkownik a zalogował się
+[2026-01-05 17:54:24] Użytkownik a zalogował się
+[2026-01-05 17:55:03] Użytkownik a zalogował się
+[2026-01-05 17:58:06] Użytkownik b zalogował się
+[2026-01-05 18:03:06] Użytkownik a zalogował się
+[2026-01-05 18:03:13] Użytkownik b zalogował się
+[2026-01-05 18:06:59] Użytkownik a zalogował się
+[2026-01-05 18:07:24] Użytkownik b zalogował się
+[2026-01-05 18:26:44] Użytkownik a zalogował się
+[2026-01-05 18:42:25] Użytkownik a zalogował się
+[2026-01-05 18:48:17] Użytkownik a zalogował się
+[2026-01-05 18:54:43] Użytkownik a zalogował się
+[2026-01-05 18:59:00] Użytkownik a zalogował się
+[2026-01-05 20:07:49] Użytkownik a zalogował się
+[2026-01-05 20:08:13] Użytkownik a zalogował się
+[2026-01-05 20:08:30] Użytkownik b zalogował się
+[2026-01-05 20:15:06] Użytkownik a zalogował się
+[2026-01-05 20:15:15] Użytkownik b zalogował się
+[2026-01-05 20:15:47] Utworzono grupę o nazwie: aa, członkowie grupy: a, b
+[2026-01-05 20:17:15] Użytkownik a zalogował się
+[2026-01-05 20:17:35] Użytkownik a zalogował się
+[2026-01-05 20:17:39] Użytkownik b zalogował się
+[2026-01-05 20:18:00] b wysłał wiadomość do a: siema
+[2026-01-05 20:18:07] a wysłał wiadomość do b: hej
+[2026-01-05 20:27:25] Użytkownik a zalogował się
+[2026-01-05 20:27:34] Użytkownik b zalogował się
+[2026-01-05 20:28:22] Użytkownik a zalogował się
+[2026-01-05 20:28:30] Użytkownik b zalogował się
+[2026-01-05 20:29:00] a wysłał wiadomość do b: urwo
+[2026-01-05 20:29:09] b wysłał wiadomość do a: ?/?
+[2026-01-05 20:29:12] Zamknięto czat b z a
+[2026-01-05 20:29:20] Zamknięto czat b z a
+[2026-01-05 20:29:21] Zamknięto czat b z a
+[2026-01-05 20:29:26] Zamknięto czat a z b
+[2026-01-05 20:29:28] Zamknięto czat b z a
+[2026-01-05 20:29:30] Zamknięto czat b z a
+[2026-01-05 20:49:42] Użytkownik a zalogował się
+[2026-01-05 20:49:48] Użytkownik b zalogował się
+[2026-01-05 20:50:16] b wysłał wiadomość do a: hhh
+[2026-01-05 20:50:19] Zamknięto czat b z a
+[2026-01-05 20:50:22] Zamknięto czat a z b
+[2026-01-05 20:50:43] Zamknięto czat a z b
+[2026-01-05 20:50:44] Zamknięto czat b z a
+[2026-01-05 20:50:53] Grupa 'aaaaaa': b napisał: ddd
+[2026-01-05 20:50:58] Grupa 'aaaaaa': a napisał: bbbb
+[2026-01-05 20:59:11] Użytkownik a zalogował się
+[2026-01-05 21:00:45] Użytkownik a zalogował się
+[2026-01-05 21:01:50] Użytkownik a zalogował się
+[2026-01-05 21:02:00] Użytkownik b zalogował się
+[2026-01-05 21:02:42] Użytkownik a zalogował się
+[2026-01-05 21:02:53] Użytkownik b zalogował się
+[2026-01-05 21:03:22] Użytkownik a zalogował się
+[2026-01-05 21:03:31] Użytkownik b zalogował się
+[2026-01-05 21:03:48] Prywatnie: b -> a: m
+[2026-01-05 21:03:52] Prywatnie: a -> b: n
+[2026-01-05 21:11:27] Użytkownik a zalogował się
+[2026-01-05 21:11:32] Użytkownik b zalogował się
+[2026-01-05 21:12:00] Prywatnie: a -> b: siema
+[2026-01-05 21:12:06] Prywatnie: b -> a: hejka
+[2026-01-05 21:12:27] Grupa 'aaaaaa': a napisał: ktos online?
+[2026-01-05 21:12:31] Grupa 'aaaaaa': b napisał: ja
+[2026-01-05 21:13:05] Użytkownik b wylogował się
+[2026-01-05 21:16:31] Użytkownik b zalogował się
+[2026-01-05 21:40:30] Użytkownik a zalogował się
+[2026-01-05 21:40:50] Użytkownik b zalogował się
+[2026-01-05 21:41:02] Prywatnie: b -> a: yo
+[2026-01-05 21:41:12] Prywatnie: a -> b: co tam
+[2026-01-05 21:41:17] Użytkownik a wylogował się
+[2026-01-05 21:41:23] Użytkownik b wylogował się
+[2026-01-05 21:43:04] Użytkownik a zalogował się
+[2026-01-05 21:51:52] Użytkownik a zalogował się
+[2026-01-05 21:54:10] Użytkownik a zalogował się
+[2026-01-05 21:54:56] a -> b: gg
+[2026-01-05 21:54:58] Zamknięto czat a z b
+[2026-01-05 21:55:12] Użytkownik a zalogował się
+[2026-01-05 21:55:17] a -> b: as
+[2026-01-05 21:55:24] a -> b: asasas
+[2026-01-05 21:55:38] Zamknięto czat a z b
+[2026-01-05 21:55:42] Zamknięto czat a z b
+[2026-01-05 21:55:49] a -> b: ccxcvx
+[2026-01-05 21:55:50] Zamknięto czat a z b
+[2026-01-05 21:58:22] a -> b: fdd
+[2026-01-05 21:58:28] Zamknięto czat a z b
+[2026-01-05 21:58:56] Użytkownik b zalogował się
+[2026-01-05 21:59:03] b -> a: c
+[2026-01-05 21:59:29] Zamknięto czat b z a
+[2026-01-06 23:44:53] Użytkownik a zalogował się
+[2026-01-06 23:45:10] Użytkownik b zalogował się
+[2026-01-06 23:45:22] b -> a: kurwa
+[2026-01-06 23:45:31] Zamknięto czat a z b
+[2026-01-06 23:45:47] a -> b: aaaa
+[2026-01-06 23:45:55] Zamknięto czat b z a
+[2026-01-06 23:45:56] Zamknięto czat a z b
+[2026-01-06 23:46:01] Zamknięto czat b z a
+[2026-01-06 23:46:04] Zamknięto czat a z b
+[2026-01-06 23:46:07] Zamknięto czat b z a
+[2026-01-06 23:46:22] Zamknięto czat b z a
+[2026-01-06 23:46:29] b -> a: asdasdas
+[2026-01-06 23:46:33] a -> b: wwwwww
+[2026-01-06 23:46:34] Zamknięto czat b z a
+[2026-01-06 23:46:37] Zamknięto czat a z b
+[2026-01-06 23:46:41] Zamknięto czat b z a
+[2026-01-06 23:46:42] Zamknięto czat a z b
+[2026-01-06 23:46:43] Zamknięto czat a z b
+[2026-01-06 23:46:49] Grupa 'aaaaaa': b napisał: lalala
+[2026-01-06 23:47:15] Użytkownik b wylogował się
+[2026-01-07 00:01:17] Użytkownik a zalogował się
+[2026-01-07 00:01:26] Użytkownik b zalogował się
+[2026-01-07 00:01:34] a -> b: aaaaaa
+[2026-01-07 00:01:42] b -> a: bbbbb
+[2026-01-07 00:02:15] Zamknięto czat a z b
+[2026-01-07 00:02:17] Zamknięto czat b z a
+[2026-01-07 00:05:11] Użytkownik a zalogował się
+[2026-01-07 00:05:17] Użytkownik b zalogował się
+[2026-01-07 00:05:26] a -> b: aa
+[2026-01-07 00:05:29] b -> a: bbb
+[2026-01-07 00:05:40] Zamknięto czat a z b
+[2026-01-07 00:05:43] Zamknięto czat a z b
+[2026-01-07 00:05:44] Zamknięto czat a z b
+[2026-01-07 00:05:45] Zamknięto czat b z a
+[2026-01-07 00:05:47] Zamknięto czat a z b
+[2026-01-07 00:06:03] Grupa 'aaaaaa': a napisał: wisla
+[2026-01-07 00:06:13] Grupa 'aaaaaa': b napisał: dsadsad
+[2026-01-07 00:06:20] Grupa 'aaaaaa': a napisał: qqqqqq
