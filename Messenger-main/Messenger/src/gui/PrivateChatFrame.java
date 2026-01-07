@@ -7,7 +7,8 @@ import service.SimpleChatClient;
 import javax.swing.*;
 import java.awt.*;
 import java.text.SimpleDateFormat;
-import java.util.Date;
+import java.util.*;
+import java.util.List; // 👈 Ten import jest kluczowy
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -21,6 +22,7 @@ public class PrivateChatFrame extends JFrame {
     private SimpleDateFormat timeFormat = new SimpleDateFormat("HH:mm:ss");
     private JLabel statusLabel;
     private Timer connectionCheckTimer;
+    private boolean historyLoaded = false;
 
     public PrivateChatFrame(User currentUser, String otherUser, SimpleChatClient networkClient) {
         this.currentUser = currentUser;
@@ -39,7 +41,15 @@ public class PrivateChatFrame extends JFrame {
             startConnectionChecker();
         }
 
-        loadMessagesFromHistory();
+        // Opóźnione ładowanie historii
+        Timer loadTimer = new Timer();
+        loadTimer.schedule(new TimerTask() {
+            @Override
+            public void run() {
+                SwingUtilities.invokeLater(() -> loadMessagesFromHistory());
+            }
+        }, 1000);
+
         setVisible(true);
     }
 
@@ -47,7 +57,6 @@ public class PrivateChatFrame extends JFrame {
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Górny panel
         JPanel topPanel = new JPanel(new BorderLayout());
 
         JButton backBtn = new JButton("←");
@@ -69,7 +78,6 @@ public class PrivateChatFrame extends JFrame {
 
         mainPanel.add(topPanel, BorderLayout.NORTH);
 
-        // Obszar czatu
         chatArea = new JTextArea();
         chatArea.setEditable(false);
         chatArea.setLineWrap(true);
@@ -81,7 +89,6 @@ public class PrivateChatFrame extends JFrame {
 
         mainPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // Panel wprowadzania
         JPanel inputPanel = new JPanel(new BorderLayout(5, 5));
 
         messageField = new JTextField();
@@ -104,11 +111,6 @@ public class PrivateChatFrame extends JFrame {
 
     private void setupNetworkCallbacks() {
         networkClient.setPrivateMessageCallback(this::onPrivateMessage);
-        networkClient.setHistoryCallback((from, message) -> {
-            if (from.equals(otherUser) || from.equals(currentUser.getUsername())) {
-                displayMessage(from, message);
-            }
-        });
     }
 
     private void startConnectionChecker() {
@@ -118,7 +120,7 @@ public class PrivateChatFrame extends JFrame {
             public void run() {
                 checkConnection();
             }
-        }, 0, 30000); // Co 30 sekund
+        }, 0, 30000);
     }
 
     private void checkConnection() {
@@ -147,12 +149,8 @@ public class PrivateChatFrame extends JFrame {
     private void sendMessage() {
         String text = messageField.getText().trim();
         if (!text.isEmpty()) {
-            String timestamp = timeFormat.format(new Date());
-
-            // Wyświetl lokalnie
             displayMessage(currentUser.getUsername(), text);
 
-            // Wyślij przez serwer
             if (networkClient != null && networkClient.isConnected()) {
                 networkClient.sendPrivateMessage(otherUser, text);
             } else {
@@ -172,7 +170,6 @@ public class PrivateChatFrame extends JFrame {
             SwingUtilities.invokeLater(() -> {
                 displayMessage(from, text);
 
-                // Powiadomienie
                 if (!isActive()) {
                     Toolkit.getDefaultToolkit().beep();
                 }
@@ -189,12 +186,31 @@ public class PrivateChatFrame extends JFrame {
     }
 
     private void loadMessagesFromHistory() {
+        if (historyLoaded) return;
+
+        chatArea.setText("");
+
         if (networkClient != null && networkClient.isConnected()) {
-            // Wiadomości są już ładowane przez historyCallback
-            chatArea.append("[System] Połączono z serwerem\n");
+            List<String> history = networkClient.getChatHistory(otherUser);
+
+            // Użyj LinkedHashSet do usunięcia duplikatów z zachowaniem kolejności
+            Set<String> uniqueMessages = new LinkedHashSet<>(history);
+
+            for (String msg : uniqueMessages) {
+                chatArea.append(msg + "\n");
+            }
+
+//            if (!uniqueMessages.isEmpty()) {
+//                chatArea.append("[System] Załadowano " + uniqueMessages.size() + " wiadomości\n");
+//            } else {
+//                chatArea.append("[System] Brak historii wiadomości\n");
+//            }
         } else {
-            chatArea.append("[System] Tryb lokalny - tylko wiadomości offline\n");
+            chatArea.append("[System] Tryb lokalny - brak historii\n");
         }
+
+        chatArea.setCaretPosition(chatArea.getDocument().getLength());
+        historyLoaded = true;
     }
 
     @Override

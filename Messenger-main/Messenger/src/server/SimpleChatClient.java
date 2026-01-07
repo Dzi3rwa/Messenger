@@ -2,6 +2,8 @@ package service;
 
 import java.io.*;
 import java.net.*;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.BiConsumer;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,11 +18,10 @@ public class SimpleChatClient {
     private Thread listener;
     private Thread pingThread;
     private BiConsumer<String, String> privateMessageCallback;
-    private BiConsumer<String, String> historyCallback;
-    private List<String> messageHistory = new ArrayList<>();
+    private Map<String, List<String>> chatHistory = new HashMap<>();
+    private boolean historyReceived = false; // 👈 NOWA flaga
 
     public boolean connect(String username) {
-        // Próbuj automatycznego wykrycia serwera
         String serverIP = service.AutomaticServerFinder.findServerInNetwork(5000);
 
         if (serverIP == null) {
@@ -37,19 +38,16 @@ public class SimpleChatClient {
             System.out.println("Łączenie z serwerem: " + serverIP + ":" + port);
 
             socket = new Socket(serverIP, port);
-            socket.setSoTimeout(60000); // 60 sekund timeout
+            socket.setSoTimeout(60000);
 
             out = new PrintWriter(socket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
 
-            // Odbierz powitanie
             String hello = in.readLine();
             System.out.println("Serwer: " + hello);
 
-            // Zaloguj
             out.println("LOGIN:" + username);
 
-            // Odbierz odpowiedź
             String response = in.readLine();
             System.out.println("Serwer: " + response);
 
@@ -58,9 +56,7 @@ public class SimpleChatClient {
                 startListening();
                 startPingThread();
 
-                // Pobierz historię wiadomości
-                out.println("GET_HISTORY");
-
+                // NIE wysyłaj GET_HISTORY - serwer sam wyśle historię
                 return true;
             }
 
@@ -68,6 +64,10 @@ public class SimpleChatClient {
             System.out.println("Nie można połączyć z serwerem: " + e.getMessage());
         }
         return false;
+    }
+
+    public List<String> getChatHistory(String user) {
+        return chatHistory.getOrDefault(user, new ArrayList<>());
     }
 
     private void startListening() {
@@ -79,31 +79,41 @@ public class SimpleChatClient {
 
                     if (message.startsWith("PRIVATE_MSG:")) {
                         String[] parts = message.split(":", 3);
-                        if (parts.length == 3 && privateMessageCallback != null) {
-
-                            // 🔐 DESZYFROWANIE WIADOMOŚCI
+                        if (parts.length == 3) {
                             String decrypted = CryptoUtils.decrypt(parts[2]);
-
                             privateMessageCallback.accept(parts[1], decrypted);
-                            messageHistory.add(
-                                    System.currentTimeMillis() + "|" + parts[1] + "|" + username + "|" + decrypted
-                            );
+
+                            // Zapisz do historii
+                            chatHistory
+                                    .computeIfAbsent(parts[1], k -> new ArrayList<>())
+                                    .add("[" + parts[1] + "]: " + decrypted);
                         }
                     }
                     else if (message.startsWith("HISTORY:")) {
-                        String historyData = message.substring(8);
-                        messageHistory.add(historyData);
-
-                        if (historyCallback != null) {
+                        // 👈 Tylko jeśli jeszcze nie otrzymaliśmy historii
+                        if (!historyReceived) {
+                            String historyData = message.substring(8);
                             String[] parts = historyData.split("\\|", 4);
                             if (parts.length == 4) {
-
-                                // 🔐 DESZYFROWANIE HISTORII
+                                String from = parts[1];
+                                String to = parts[2];
                                 String decrypted = CryptoUtils.decrypt(parts[3]);
 
-                                historyCallback.accept(parts[1], decrypted);
+                                String chatUser = from.equals(username) ? to : from;
+
+                                List<String> userHistory = chatHistory.computeIfAbsent(chatUser, k -> new ArrayList<>());
+                                String displayMsg = "[" + from + "]: " + decrypted;
+
+                                // Sprawdź czy nie ma już takiej wiadomości
+                                if (!userHistory.contains(displayMsg)) {
+                                    userHistory.add(displayMsg);
+                                }
                             }
                         }
+                    }
+                    else if (message.startsWith("LOGIN_OK")) {
+                        // Po LOGIN_OK serwer sam wyśle historię, ustaw flagę
+                        historyReceived = true;
                     }
                     else if (message.startsWith("USER_ONLINE:")) {
                         String user = message.substring(12);
@@ -118,7 +128,6 @@ public class SimpleChatClient {
                         System.out.println("Online użytkownicy: " + users);
                     }
                     else if (message.equals("PONG")) {
-                        // Pong od serwera - wszystko OK
                         System.out.println("Pong od serwera");
                     }
                 }
@@ -138,7 +147,7 @@ public class SimpleChatClient {
         pingThread = new Thread(() -> {
             while (connected) {
                 try {
-                    Thread.sleep(30000); // Co 30 sekund
+                    Thread.sleep(30000);
                     if (connected && out != null) {
                         out.println("PING");
                         System.out.println("Wysłano ping do serwera");
@@ -160,19 +169,15 @@ public class SimpleChatClient {
         if (connected && out != null) {
             String encrypted = CryptoUtils.encrypt(text);
             out.println("PRIVATE:" + toUser + ":" + encrypted);
-        }
-    }
 
-    public List<String> getMessageHistory() {
-        return new ArrayList<>(messageHistory);
+            chatHistory
+                    .computeIfAbsent(toUser, k -> new ArrayList<>())
+                    .add("[" + username + "]: " + text);
+        }
     }
 
     public void setPrivateMessageCallback(BiConsumer<String, String> callback) {
         this.privateMessageCallback = callback;
-    }
-
-    public void setHistoryCallback(BiConsumer<String, String> callback) {
-        this.historyCallback = callback;
     }
 
     public void disconnect() {
