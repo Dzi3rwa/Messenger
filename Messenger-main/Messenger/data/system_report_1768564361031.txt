@@ -1,0 +1,33 @@
+=== RAPORT SYSTEMU MESSENGER ===
+Wygenerowano: Fri Jan 16 12:52:41 CET 2026
+Administrator: admin
+
+=== STATYSTYKI UŻYTKOWNIKÓW ===
+Liczba zarejestrowanych użytkowników: 7
+
+=== STATYSTYKI GRUP ===
+Liczba utworzonych grup: 7
+
+=== OSTATNIE AKTYWNOŚCI ===
+[2026-01-16 12:49:41] Użytkownik admin zalogował się
+[2026-01-16 12:42:38] Użytkownik admin zalogował się
+[2026-01-16 12:41:40] Użytkownik admin zalogował się
+[2026-01-16 12:40:55] Użytkownik admin zalogował się
+[2026-01-16 12:40:45] Użytkownik a zalogował się
+[2026-01-16 12:21:43] Użytkownik admin zalogował się
+[2026-01-16 12:18:37] Użytkownik a zalogował się
+[2026-01-16 12:18:30] Użytkownik admin wylogował się
+[2026-01-16 12:18:11] Użytkownik admin zalogował się
+[2026-01-16 12:18:05] Użytkownik admin zarejstrował się
+[2026-01-16 11:50:00] Zamknięto czat a z b
+[2026-01-16 11:46:06] Użytkownik a zalogował się
+[2026-01-16 11:36:08] Grupa 'aaaaaa': aaa napisał: lalalalalala
+[2026-01-16 11:36:00] Użytkownik aaa zalogował się
+[2026-01-16 11:34:40] Grupa 'aaaaaa': b napisał: tyryrtytry
+[2026-01-16 11:34:34] Grupa 'aaaaaa': a napisał: asdasdasf
+[2026-01-16 11:34:30] Zamknięto czat a z b
+[2026-01-16 11:34:19] Zamknięto czat b z a
+[2026-01-16 11:33:57] Zamknięto czat b z a
+[2026-01-16 11:33:55] b -> a: bbbfosogusdougbsdg
+
+=== KONIEC RAPORTU ===

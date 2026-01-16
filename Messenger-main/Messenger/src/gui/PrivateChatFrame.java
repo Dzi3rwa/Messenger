@@ -41,14 +41,13 @@ public class PrivateChatFrame extends JFrame {
             startConnectionChecker();
         }
 
-        // Opóźnione ładowanie historii
         Timer loadTimer = new Timer();
         loadTimer.schedule(new TimerTask() {
             @Override
             public void run() {
                 SwingUtilities.invokeLater(() -> loadMessagesFromHistory());
             }
-        }, 1000);
+        }, 500);
 
         setVisible(true);
     }
@@ -193,18 +192,12 @@ public class PrivateChatFrame extends JFrame {
         if (networkClient != null && networkClient.isConnected()) {
             List<String> history = networkClient.getChatHistory(otherUser);
 
-            // Użyj LinkedHashSet do usunięcia duplikatów z zachowaniem kolejności
             Set<String> uniqueMessages = new LinkedHashSet<>(history);
 
             for (String msg : uniqueMessages) {
                 chatArea.append(msg + "\n");
             }
 
-//            if (!uniqueMessages.isEmpty()) {
-//                chatArea.append("[System] Załadowano " + uniqueMessages.size() + " wiadomości\n");
-//            } else {
-//                chatArea.append("[System] Brak historii wiadomości\n");
-//            }
         } else {
             chatArea.append("[System] Tryb lokalny - brak historii\n");
         }

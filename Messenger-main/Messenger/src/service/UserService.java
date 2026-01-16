@@ -1,6 +1,7 @@
 package service;
 
 import model.User;
+import model.Admin;
 import java.io.*;
 import java.util.*;
 
@@ -17,13 +18,26 @@ public class UserService {
         try (BufferedReader br = new BufferedReader(new FileReader(FILE))) {
             String line;
             while ((line = br.readLine()) != null) {
-                if (!line.startsWith("group:")) {
-                    String[] p = line.split(";");
-                    users.add(new User(p[0], p[1]));
+                if (!line.trim().isEmpty()) {
+                    if (line.startsWith("group:")) {
+                        continue;
+                    }
+
+                    String[] parts = line.split(";");
+                    if (parts.length >= 2) {
+                        String username = parts[0];
+                        String password = parts[1];
+
+                        if (parts.length >= 3 && "admin".equals(parts[2])) {
+                            users.add(new Admin(username, password));
+                        } else {
+                            users.add(new User(username, password));
+                        }
+                    }
                 }
             }
         } catch (IOException e) {
-            System.out.println("Brak pliku users.txt");
+            System.out.println("Brak pliku users.txt lub błąd odczytu");
         }
     }
 
@@ -43,11 +57,38 @@ public class UserService {
         return true;
     }
 
-    public User login(String u, String p) {
+    public boolean registerAdmin(String u, String p) {
         for (User user : users)
-            if (user.getUsername().equals(u) && user.checkPassword(p))
+            if (user.getUsername().equals(u))
+                return false;
+
+        Admin admin = new Admin(u, p);
+        users.add(admin);
+
+        try (PrintWriter pw = new PrintWriter(new FileWriter(FILE, true))) {
+            pw.println(admin.toFileString());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return true;
+    }
+
+    public User login(String u, String p) {
+        for (User user : users) {
+            if (user.getUsername().equals(u) && user.checkPassword(p)) {
                 return user;
+            }
+        }
         return null;
+    }
+
+    public boolean isAdmin(String username) {
+        for (User user : users) {
+            if (user.getUsername().equals(username)) {
+                return user instanceof Admin;
+            }
+        }
+        return false;
     }
 
     public void reload() {
@@ -55,7 +96,6 @@ public class UserService {
         load();
     }
 
-    // NOWA METODA: Sprawdź czy użytkownik jest online
     public boolean isUserOnline(String username) {
         if (username == null || username.isEmpty()) {
             return false;
@@ -66,13 +106,11 @@ public class UserService {
             return false;
         }
 
-        // Użytkownik jest online jeśli plik był modyfikowany w ciągu ostatnich 30 sekund
         long lastModified = onlineFile.lastModified();
         long currentTime = System.currentTimeMillis();
-        return (currentTime - lastModified) < 30000; // 30 sekund
+        return (currentTime - lastModified) < 30000;
     }
 
-    // NOWA METODA: Zaktualizuj status online użytkownika
     public void updateUserOnlineStatus(String username) {
         try {
             File onlineDir = new File(ONLINE_DIR);
@@ -81,13 +119,12 @@ public class UserService {
             }
 
             File onlineFile = new File(ONLINE_DIR + username + ".online");
-            onlineFile.createNewFile(); // Utwórz lub zaktualizuj plik
+            onlineFile.createNewFile();
         } catch (IOException e) {
             System.err.println("Błąd aktualizacji statusu online: " + e.getMessage());
         }
     }
 
-    // NOWA METODA: Usuń status online
     public void removeUserOnlineStatus(String username) {
         File onlineFile = new File(ONLINE_DIR + username + ".online");
         if (onlineFile.exists()) {
@@ -95,7 +132,6 @@ public class UserService {
         }
     }
 
-    // NOWA METODA: Pobierz listę online użytkowników
     public List<String> getOnlineUsers() {
         List<String> onlineUsers = new ArrayList<>();
         File onlineDir = new File(ONLINE_DIR);
@@ -108,11 +144,10 @@ public class UserService {
         if (files != null) {
             long currentTime = System.currentTimeMillis();
             for (File file : files) {
-                if (currentTime - file.lastModified() < 30000) { // 30 sekund
+                if (currentTime - file.lastModified() < 30000) {
                     String username = file.getName().replace(".online", "");
                     onlineUsers.add(username);
                 } else {
-                    // Usuń stary plik
                     file.delete();
                 }
             }

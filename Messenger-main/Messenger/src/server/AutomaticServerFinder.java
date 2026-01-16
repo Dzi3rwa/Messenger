@@ -16,17 +16,14 @@ public class AutomaticServerFinder {
         List<String> foundServers = new ArrayList<>();
 
         try {
-            // Wysyłanie broadcast wiadomości
             DatagramSocket socket = new DatagramSocket();
             socket.setBroadcast(true);
             socket.setSoTimeout(timeoutMs);
 
             byte[] sendData = DISCOVERY_MESSAGE.getBytes();
 
-            // Pobierz wszystkie interfejsy sieciowe
             Enumeration<NetworkInterface> interfaces = NetworkInterface.getNetworkInterfaces();
 
-            // Przekształć Enumeration na List dla łatwiejszej obsługi
             List<NetworkInterface> interfaceList = Collections.list(interfaces);
 
             for (NetworkInterface networkInterface : interfaceList) {
@@ -53,7 +50,6 @@ public class AutomaticServerFinder {
                 }
             }
 
-            // Nasłuchiwanie odpowiedzi
             byte[] receiveBuffer = new byte[1024];
             DatagramPacket receivePacket = new DatagramPacket(receiveBuffer, receiveBuffer.length);
 
@@ -69,7 +65,6 @@ public class AutomaticServerFinder {
                         System.out.println("Znaleziono serwer: " + serverIP);
                     }
                 } catch (SocketTimeoutException e) {
-                    // Kontynuuj czekanie
                 }
             }
 
@@ -79,7 +74,6 @@ public class AutomaticServerFinder {
             System.err.println("Błąd podczas szukania serwera: " + e.getMessage());
         }
 
-        // Zwróć pierwszy znaleziony serwer
         return foundServers.isEmpty() ? null : foundServers.get(0);
     }
 

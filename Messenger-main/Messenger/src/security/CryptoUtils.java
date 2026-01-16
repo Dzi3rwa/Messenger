@@ -7,7 +7,7 @@ import java.util.Base64;
 public class CryptoUtils {
 
     private static final String ALGORITHM = "AES";
-    private static final String SECRET_KEY = "1234567890123456"; // 16 znaków
+    private static final String SECRET_KEY = "1234567890123456";
 
     public static String encrypt(String plainText) {
         try {

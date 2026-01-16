@@ -25,6 +25,5 @@ public abstract class AbstractUser {
         return username;
     }
 
-    // metoda abstrakcyjna
     public abstract String getRole();
 }

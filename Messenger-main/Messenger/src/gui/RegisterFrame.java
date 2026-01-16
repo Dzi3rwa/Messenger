@@ -16,7 +16,7 @@ public class RegisterFrame extends JFrame {
         setTitle("Rejestracja");
         setSize(400, 300);
         setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null); // wyśrodkowanie
+        setLocationRelativeTo(null);
 
         JPanel panel = new JPanel(new GridBagLayout());
         panel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
@@ -44,7 +44,6 @@ public class RegisterFrame extends JFrame {
         c.gridx = 1;
         panel.add(userField, c);
 
-        // Pole hasło
         c.gridx = 0;
         c.gridy = 2;
         panel.add(new JLabel("Hasło:"), c);

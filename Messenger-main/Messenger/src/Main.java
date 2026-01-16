@@ -1,7 +1,22 @@
+import gui.LoginFrame;
+
+import javax.swing.*;
 import java.io.File;
 
 public class Main {
     public static void main(String[] args) {
+        try {
+            for (UIManager.LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Nie udało się ustawić Look & Feel");
+        }
+
+        SwingUtilities.invokeLater(LoginFrame::new);
         cleanupOldOnlineFiles();
 
         new gui.LoginFrame();
@@ -14,7 +29,7 @@ public class Main {
             if (files != null) {
                 long currentTime = System.currentTimeMillis();
                 for (File file : files) {
-                    // Usuń pliki starsze niż 5 minut
+
                     if (currentTime - file.lastModified() > 300000) {
                         file.delete();
                     }

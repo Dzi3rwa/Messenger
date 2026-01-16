@@ -35,23 +35,19 @@ public class GroupChatFrame extends JFrame {
     }
 
     private void initUI() {
-        // Główny panel
         JPanel mainPanel = new JPanel(new BorderLayout(10, 10));
         mainPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Nagłówek
         JLabel titleLabel = new JLabel("Grupa: " + groupName, SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 16));
         mainPanel.add(titleLabel, BorderLayout.NORTH);
 
-        // Obszar wiadomości
         messagesArea = new JTextArea();
         messagesArea.setEditable(false);
         messagesArea.setFont(new Font("Arial", Font.PLAIN, 12));
         JScrollPane scrollPane = new JScrollPane(messagesArea);
         mainPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // Panel wprowadzania
         JPanel inputPanel = new JPanel(new BorderLayout(5, 5));
 
         messageInput = new JTextArea(3, 30);
@@ -74,13 +70,10 @@ public class GroupChatFrame extends JFrame {
             String timestamp = timeFormat.format(new Date());
             String messageLine = timestamp + " | " + currentUser.getUsername() + ": " + text;
 
-            // Wyświetl w oknie
             messagesArea.append(messageLine + "\n");
 
-            // Zapisz do pliku
             saveMessage(messageLine);
 
-            // Wyczyść pole
             messageInput.setText("");
 
             LoggerService.write("Grupa '" + groupName + "': " + currentUser.getUsername() + " napisał: " + text);
@@ -89,10 +82,8 @@ public class GroupChatFrame extends JFrame {
 
     private void saveMessage(String message) {
         try {
-            // Utwórz katalog jeśli nie istnieje
             new File("Messenger/data/groups").mkdirs();
 
-            // Zapisz do pliku z nazwą grupy
             String filename = "Messenger/data/groups/" + groupName + ".txt";
             try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename, true))) {
                 writer.write(message);
@@ -109,7 +100,7 @@ public class GroupChatFrame extends JFrame {
 
         if (file.exists()) {
             try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
-                messagesArea.setText(""); // Wyczyść
+                messagesArea.setText("");
                 String line;
                 while ((line = reader.readLine()) != null) {
                     messagesArea.append(line + "\n");
@@ -121,7 +112,6 @@ public class GroupChatFrame extends JFrame {
     }
 
     private void startAutoRefresh() {
-        // Odświeżaj co 2 sekundy
         refreshTimer = new javax.swing.Timer(2000, e -> checkForNewMessages());
         refreshTimer.start();
     }
@@ -134,7 +124,6 @@ public class GroupChatFrame extends JFrame {
             long lastModified = file.lastModified();
             long currentTime = System.currentTimeMillis();
 
-            // Jeśli plik był modyfikowany w ciągu ostatnich 5 sekund
             if (currentTime - lastModified < 5000) {
                 loadMessages();
             }

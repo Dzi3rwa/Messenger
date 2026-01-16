@@ -164,7 +164,6 @@ public class SimpleServer {
                     String username = parts[0];
                     long timestamp = Long.parseLong(parts[1]);
 
-                    // Jeśli aktywny w ciągu ostatnich 5 minut
                     if (currentTime - timestamp < 300000) {
                         onlineUsers.add(username);
                     }
@@ -204,7 +203,6 @@ public class SimpleServer {
         @Override
         public void run() {
             try {
-                // Ustaw timeout na socket (5 minut)
                 socket.setSoTimeout(300000);
 
                 in = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -224,13 +222,11 @@ public class SimpleServer {
                     out.println("LOGIN_OK:" + username);
                     System.out.println(username + " zalogował się");
 
-                    // Wyślij historię wiadomości
                     List<String> userMessages = getMessagesForUser(username);
                     for (String msg : userMessages) {
                         out.println("HISTORY:" + msg);
                     }
 
-                    // Wyślij listę online użytkowników
                     List<String> onlineUsers = getOnlineUsers();
                     StringBuilder onlineList = new StringBuilder("ONLINE_LIST:");
                     for (String user : onlineUsers) {
@@ -240,10 +236,8 @@ public class SimpleServer {
                     }
                     out.println(onlineList.toString());
 
-                    // Powiadom innych o nowym użytkowniku
                     broadcast("USER_ONLINE:" + username, username);
 
-                    // Główna pętla odbioru wiadomości
                     String message;
                     while (running && (message = in.readLine()) != null) {
                         lastActivity = System.currentTimeMillis();
@@ -257,7 +251,6 @@ public class SimpleServer {
                                 String to = parts[1];
                                 String msg = parts[2];
 
-                                // msg jest JUŻ zaszyfrowany przez klienta
                                 saveMessageToFile(username, to, msg);
                                 sendToUser(to, "PRIVATE_MSG:" + username + ":" + msg);
 

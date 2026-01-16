@@ -78,7 +78,6 @@ public class ChatClient {
                             }
                         }
                     }
-                    // DODANE: Obsługa wiadomości grupowych
                     else if (message.startsWith("GROUP_MSG:")) {
                         String[] parts = message.split(":", 4);
                         if (parts.length == 4) {
@@ -86,10 +85,8 @@ public class ChatClient {
                             String fromUser = parts[2];
                             String content = parts[3];
 
-                            // Zapisz do pliku
                             saveGroupMessageToFile(fromUser, groupName, content);
 
-                            // Wywołaj callback
                             if (groupMessageCallback != null) {
                                 groupMessageCallback.accept(new String[]{groupName, fromUser, content});
                             }
@@ -125,7 +122,7 @@ public class ChatClient {
         if (out != null && connected) {
             out.println("GROUP:" + groupName + ":" + message);
             System.out.println("Sent to group " + groupName + ": " + message);
-            // Zapisz też lokalnie
+
             saveGroupMessageToFile(username, groupName, message);
         }
     }

@@ -1,6 +1,7 @@
 package model;
+import java.io.Serializable;
 
-public class User extends AbstractUser implements Savable {
+public class User extends AbstractUser implements Savable, Serializable {
 
     public User(String username, String password) {
         super(username, password);

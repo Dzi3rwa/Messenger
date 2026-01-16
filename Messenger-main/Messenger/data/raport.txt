@@ -319,3 +319,54 @@
 [2026-01-07 02:07:19] Użytkownik a wylogował się
 [2026-01-07 02:07:24] Zamknięto czat b z a
 [2026-01-07 02:07:33] Zamknięto czat b z a
+[2026-01-16 11:33:34] Użytkownik a zalogował się
+[2026-01-16 11:33:41] Użytkownik b zalogował się
+[2026-01-16 11:33:50] a -> b: aaaa
+[2026-01-16 11:33:55] b -> a: bbbfosogusdougbsdg
+[2026-01-16 11:33:57] Zamknięto czat b z a
+[2026-01-16 11:34:19] Zamknięto czat b z a
+[2026-01-16 11:34:30] Zamknięto czat a z b
+[2026-01-16 11:34:34] Grupa 'aaaaaa': a napisał: asdasdasf
+[2026-01-16 11:34:40] Grupa 'aaaaaa': b napisał: tyryrtytry
+[2026-01-16 11:36:00] Użytkownik aaa zalogował się
+[2026-01-16 11:36:08] Grupa 'aaaaaa': aaa napisał: lalalalalala
+[2026-01-16 11:46:06] Użytkownik a zalogował się
+[2026-01-16 11:50:00] Zamknięto czat a z b
+[2026-01-16 12:18:05] Użytkownik admin zarejstrował się
+[2026-01-16 12:18:11] Użytkownik admin zalogował się
+[2026-01-16 12:18:30] Użytkownik admin wylogował się
+[2026-01-16 12:18:37] Użytkownik a zalogował się
+[2026-01-16 12:21:43] Użytkownik admin zalogował się
+[2026-01-16 12:40:45] Użytkownik a zalogował się
+[2026-01-16 12:40:55] Użytkownik admin zalogował się
+[2026-01-16 12:41:40] Użytkownik admin zalogował się
+[2026-01-16 12:42:38] Użytkownik admin zalogował się
+[2026-01-16 12:49:41] Użytkownik admin zalogował się
+[2026-01-16 12:54:40] Użytkownik admin zalogował się
+[2026-01-16 12:55:57] Użytkownik a zalogował się
+[2026-01-16 12:56:07] Zamknięto czat a z b
+[2026-01-16 12:56:24] Zamknięto czat a z b
+[2026-01-16 12:56:26] Zamknięto czat a z b
+[2026-01-16 12:56:29] Zamknięto czat a z b
+[2026-01-16 12:56:45] Użytkownik a zalogował się
+[2026-01-16 12:56:56] Użytkownik b zalogował się
+[2026-01-16 12:57:12] b -> a: aaaaa
+[2026-01-16 12:57:14] b -> a: bbbbb
+[2026-01-16 12:57:27] Zamknięto czat b z a
+[2026-01-16 12:57:32] Zamknięto czat b z a
+[2026-01-16 12:57:48] Zamknięto czat b z a
+[2026-01-16 12:57:52] Zamknięto czat a z b
+[2026-01-16 12:58:05] Zamknięto czat b z a
+[2026-01-16 12:58:06] Zamknięto czat a z b
+[2026-01-16 12:58:41] Użytkownik admin zalogował się
+[2026-01-16 12:59:24] Użytkownik admin zalogował się
+[2026-01-16 12:59:51] Użytkownik admin wylogował się
+[2026-01-16 13:03:16] Użytkownik a zalogował się
+[2026-01-16 13:03:18] Użytkownik b zalogował się
+[2026-01-16 13:31:07] Użytkownik a zalogował się
+[2026-01-16 13:36:22] Zamknięto czat a z b
+[2026-01-16 13:36:32] Użytkownik b zalogował się
+[2026-01-16 13:36:40] a -> b: aaaaaa
+[2026-01-16 13:36:42] b -> a: dasdsadsa
+[2026-01-16 13:37:50] Zamknięto czat a z b
+[2026-01-16 13:38:33] Użytkownik admin zalogował się

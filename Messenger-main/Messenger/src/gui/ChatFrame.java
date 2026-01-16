@@ -1,6 +1,7 @@
 package gui;
 
 import model.User;
+import model.Admin;
 import service.LoggerService;
 import service.SimpleChatClient;
 import service.UserService;
@@ -19,19 +20,19 @@ public class ChatFrame extends JFrame {
     private javax.swing.Timer refreshTimer;
     private javax.swing.Timer onlineTimer;
     private UserService userService;
-    private JLabel onlineCountLabel;
     private SimpleChatClient networkClient;
+    private JPanel adminPanel;
 
     public ChatFrame(User user) {
         this.currentUser = user;
         this.userService = new UserService();
 
-        setTitle("Messenger - " + user.getUsername());
-        setSize(450, 600);
+        setTitle("Messenger - " + user.getUsername() +
+                (user instanceof Admin ? " (ADMIN)" : ""));
+        setSize(450, 650);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // Próba automatycznego połączenia z serwerem
         networkClient = new SimpleChatClient();
         boolean connected = networkClient.connect(user.getUsername());
 
@@ -40,26 +41,22 @@ public class ChatFrame extends JFrame {
         if (connected) {
             connectionStatusLabel.setText("🟢 Połączono z serwerem");
             connectionStatusLabel.setForeground(new Color(0, 150, 0));
-            System.out.println("Połączono z serwerem!");
         } else {
             connectionStatusLabel.setText("🔴 Tryb lokalny");
             connectionStatusLabel.setForeground(Color.RED);
-            networkClient = null; // Tryb lokalny
-            System.out.println("Uruchomiono w trybie lokalnym");
+            networkClient = null;
         }
 
         loadUsersFromFile();
         startAutoRefresh();
         startOnlineUpdater();
 
-        // Zaktualizuj swój status online (nawet w trybie lokalnym)
         userService.updateUserOnlineStatus(currentUser.getUsername());
 
         setVisible(true);
     }
 
     private void startOnlineUpdater() {
-        // Co 10 sekund aktualizuj swój status online
         onlineTimer = new javax.swing.Timer(10000, e -> {
             userService.updateUserOnlineStatus(currentUser.getUsername());
             refreshUserList();
@@ -76,24 +73,29 @@ public class ChatFrame extends JFrame {
         c.gridx = 0;
         c.weightx = 1.0;
 
-        // Panel statusu połączenia
+        if (currentUser instanceof Admin) {
+            adminPanel = createAdminPanel((Admin) currentUser);
+            c.gridy = 0;
+            c.fill = GridBagConstraints.HORIZONTAL;
+            c.weighty = 0;
+            mainPanel.add(adminPanel, c);
+        }
+
         connectionStatusLabel = new JLabel("Łączenie...", SwingConstants.CENTER);
         connectionStatusLabel.setFont(new Font("Arial", Font.BOLD, 12));
+        connectionStatusLabel.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
 
-        c.gridy = 0;
-        c.fill = GridBagConstraints.HORIZONTAL;
-        c.weighty = 0;
+        c.gridy = (currentUser instanceof Admin) ? 1 : 0;
         mainPanel.add(connectionStatusLabel, c);
 
-        // Tytuł
         JLabel title = new JLabel("Wybierz użytkownika do czatu");
         title.setFont(new Font("Arial", Font.BOLD, 16));
         title.setHorizontalAlignment(SwingConstants.CENTER);
+        title.setBorder(BorderFactory.createEmptyBorder(5, 0, 5, 0));
 
-        c.gridy = 1;
+        c.gridy = (currentUser instanceof Admin) ? 2 : 1;
         mainPanel.add(title, c);
 
-        // Panel z użytkownikami
         usersPanel.setLayout(new BoxLayout(usersPanel, BoxLayout.Y_AXIS));
         usersPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
         usersPanel.setBackground(Color.WHITE);
@@ -103,12 +105,11 @@ public class ChatFrame extends JFrame {
         scrollPane.setHorizontalScrollBarPolicy(JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
         scrollPane.setBorder(BorderFactory.createLineBorder(new Color(200, 200, 200)));
 
-        c.gridy = 2;
+        c.gridy = (currentUser instanceof Admin) ? 3 : 2;
         c.fill = GridBagConstraints.BOTH;
         c.weighty = 1.0;
         mainPanel.add(scrollPane, c);
 
-        // Panel przycisków akcji
         JPanel buttonPanel = new JPanel(new GridLayout(1, 2, 10, 0));
         buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 0, 0, 0));
 
@@ -133,12 +134,11 @@ public class ChatFrame extends JFrame {
         buttonPanel.add(createGroupBtn);
         buttonPanel.add(refreshBtn);
 
-        c.gridy = 3;
+        c.gridy = (currentUser instanceof Admin) ? 4 : 3;
         c.fill = GridBagConstraints.HORIZONTAL;
         c.weighty = 0;
         mainPanel.add(buttonPanel, c);
 
-        // Przycisk wylogowania
         JButton logoutBtn = new JButton("🚪 Wyloguj");
         logoutBtn.setFont(new Font("Arial", Font.BOLD, 14));
         logoutBtn.setFocusPainted(false);
@@ -148,10 +148,49 @@ public class ChatFrame extends JFrame {
         logoutBtn.setBorderPainted(false);
         logoutBtn.addActionListener(e -> logout());
 
-        c.gridy = 4;
+        c.gridy = (currentUser instanceof Admin) ? 5 : 4;
         mainPanel.add(logoutBtn, c);
 
         add(mainPanel);
+    }
+
+    private JPanel createAdminPanel(Admin admin) {
+        JPanel panel = new JPanel();
+        panel.setLayout(new BorderLayout(10, 0));
+        panel.setBorder(BorderFactory.createTitledBorder(
+                BorderFactory.createLineBorder(new Color(0, 100, 0), 2),
+                "PANEL ADMINISTRATORA",
+                javax.swing.border.TitledBorder.CENTER,
+                javax.swing.border.TitledBorder.DEFAULT_POSITION,
+                new Font("Arial", Font.BOLD, 12),
+                new Color(0, 100, 0)
+        ));
+        panel.setBackground(new Color(240, 255, 240));
+
+        JButton generateReportBtn = new JButton("📊 Generuj raport systemowy");
+        generateReportBtn.setFont(new Font("Arial", Font.PLAIN, 12));
+        generateReportBtn.setFocusPainted(false);
+        generateReportBtn.setBackground(new Color(50, 150, 50));
+        generateReportBtn.setForeground(Color.WHITE);
+        generateReportBtn.setOpaque(true);
+        generateReportBtn.setBorderPainted(false);
+        generateReportBtn.addActionListener(e -> {
+            boolean success = admin.generateReport();
+            if (success) {
+                JOptionPane.showMessageDialog(this,
+                        "✅ Raport został wygenerowany pomyślnie!\n" +
+                                "📁 Sprawdź folder: Messenger/data/",
+                        "Sukces", JOptionPane.INFORMATION_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this,
+                        "❌ Nie udało się wygenerować raportu.",
+                        "Błąd", JOptionPane.ERROR_MESSAGE);
+            }
+        });
+
+        panel.add(generateReportBtn, BorderLayout.CENTER);
+
+        return panel;
     }
 
     private void addUserButton(String username, boolean online) {
@@ -255,7 +294,6 @@ public class ChatFrame extends JFrame {
     private void loadUsersFromFile() {
         usersPanel.removeAll();
 
-        // Nagłówek użytkowników online
         List<String> onlineUsers = userService.getOnlineUsers();
         int onlineCount = 0;
 
@@ -278,7 +316,6 @@ public class ChatFrame extends JFrame {
             }
         }
 
-        // Wszyscy użytkownicy (offline)
         try (BufferedReader br = new BufferedReader(new FileReader(USERS_FILE))) {
             List<String> allUsers = new ArrayList<>();
             List<String> offlineUsers = new ArrayList<>();
@@ -293,7 +330,6 @@ public class ChatFrame extends JFrame {
                 }
             }
 
-            // Oddziel online od offline
             for (String username : allUsers) {
                 boolean isOnline = onlineUsers.contains(username);
                 if (!isOnline) {
@@ -348,7 +384,6 @@ public class ChatFrame extends JFrame {
     }
 
     private void startAutoRefresh() {
-        // Odświeżaj co 15 sekund
         refreshTimer = new javax.swing.Timer(15000, e -> refreshUserList());
         refreshTimer.start();
     }
@@ -361,12 +396,10 @@ public class ChatFrame extends JFrame {
             onlineTimer.stop();
         }
 
-        // Rozłącz z serwerem
         if (networkClient != null) {
             networkClient.disconnect();
         }
 
-        // Usuń swój status online
         userService.removeUserOnlineStatus(currentUser.getUsername());
 
         LoggerService.write("Użytkownik " + currentUser.getUsername() + " wylogował się");
